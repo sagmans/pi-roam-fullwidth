@@ -1,0 +1,51 @@
+/*
+ * Full Width: the conversation pane uses its whole width instead of a centred 832px column. One stylesheet, loaded on
+ * every page while the plugin is on; off, the page is Pi Roam's own. Rows, agent activity, tool results and the
+ * composer span the pane; the reader's own messages keep a WhatsApp/Telegram-style bubble on the end side, hugging
+ * its content up to half the row, so what the reader sent stays visually distinct from everyone else's output.
+ *
+ * Specificity, never order: the page lists plugin stylesheets by source id, which can put this file before or after
+ * the built-ins' modules. Every rule here that targets an element (not `:root`) starts with `:root `, giving it
+ * one class's worth of specificity over a built-in's one-class module rule, and no rule checks computed widths against
+ * a class name Chord may hash differently on another build.
+ *
+ * The transcript's column is the one structural cap that has no stable data attribute, so its rule matches the
+ * built-in CSS module token's suffix `_column_column`: the module's local name is `column`, and Chord prefixes its
+ * hash and `column_`. The column keeps its own side padding (12px narrow, 32px wide) and the composer's 16px hang,
+ * so rows, composer and dock span the pane while text stays off the pane's edges.
+ */
+:root [class*="_column_column"] {
+	max-inline-size: none;
+	margin-inline: 0;
+}
+
+/*
+ * Message bubbles (Elanor's `Message.Root` and `Message.Bubble` in the transcript's user rows).
+ *
+ * Another agent's or person's message on the start side spans the row: its bubble's track takes all the width left
+ * by the actions track. The reader's own message, marked `data-transcript-user="own"` on the end side, keeps
+ * Elanor's start-side spacer and caps its bubble's track at `max(50%, 16rem)`: a short message hugs its words, a
+ * long one wraps at half the row on a wide screen and at 16rem on a narrow phone, and it sits on the end keyline
+ * like WhatsApp's or Telegram's sent bubble. The bubble itself loses Elanor's 30rem cap so that track decides the
+ * width; without that cap the half-width track would still be narrowed to 30rem on a wide pane. Scoped to user rows
+ * so answers (no bubble) and messages outside the transcript keep Elanor's look.
+ */
+:root [data-transcript] [data-transcript-user][data-align="start"] {
+	grid-template-columns: minmax(0, 1fr) auto 0;
+}
+
+:root [data-transcript] [data-transcript-user="own"][data-align="end"] {
+	grid-template-columns: minmax(0, 1fr) auto fit-content(max(50%, 16rem));
+}
+
+:root [data-transcript] [data-transcript-user] > [class*="_bubble_"] {
+	max-inline-size: none;
+}
+
+/*
+ * Results under a run's calls: the built-in module caps the block at 32rem, narrower than the full column and its
+ * rows. It already aligns its children to the start; with no cap it fills the column and its cards can use the width.
+ */
+:root [data-transcript-results] {
+	max-inline-size: none;
+}
