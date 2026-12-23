@@ -1,7 +1,7 @@
 {
 	"$schema": "https://pi.dev/schemas/pi-roam-plugin.schema.json",
 	"name": "sagmans.fullwidth",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"title": "Full Width",
 	"description": "Let a Pi Roam chat session use the whole conversation pane for rows, agent activity, tool results and the composer, while your own messages stay right-aligned bubbles up to half width.",
 	"icon": "open_in_full",
